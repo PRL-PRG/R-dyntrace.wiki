@@ -2,6 +2,13 @@ Welcome to the R-dyntrace wiki!
 
 Running the promise tracer:
 
+* Convenience functions:
+
+    * `trace.promises.r(expression)`
+    * `trace.promises.file(expression, path="trace.txt")` 
+    * `trace.promises.sql(expression, path="trace.sql")`
+    * `trace.promises.db(expression, path="trace.sqlite")`
+
 * The promise tracer is currently the default, so:
   
     `Rdt(some_code)`
