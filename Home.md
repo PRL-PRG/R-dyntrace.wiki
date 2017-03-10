@@ -22,7 +22,7 @@ Running the promise tracer:
 
     * Parameters for the promise tracer:
 
-        `Rdt(some_code, tracer = "promise", output = "R", format = "trace", path = "trace.db", pretty.print = TRUE, overwrite = FALSE, synthetic.call.id = TRUE)`
+        `Rdt(some_code, tracer = "promise", output = "R", format = "trace", path = "trace.db", pretty.print = TRUE, overwrite = FALSE, synthetic.call.id = TRUE, indent.width = 4)`
 
         * `output` specifies where to print out the data gathered from the execution. This can be:
 
@@ -45,3 +45,5 @@ Running the promise tracer:
             * for `"DB"` and `"R+DB"`: remove old database and create a new one or write into the old database (default: re-use)
 
         * `synthetic.call.id` - (`TRUE`/`FALSE`) generate synthetic IDs for function calls/applications (default) or use SEXP pointers as their IDs.
+
+        * `indent.width`` - number of spaces used for indentation (when pretty printing)
