@@ -8,6 +8,7 @@ Running the promise tracer:
     * `trace.promises.file(expression, path="trace.txt")` 
     * `trace.promises.sql(expression, path="trace.sql")`
     * `trace.promises.db(expression, path="trace.sqlite")`
+    * `trace.promises.both(expression, path="trace.sqlite")`
 
 * Using Rdt raw:
     * The promise tracer is currently the default, so:
@@ -43,6 +44,7 @@ Running the promise tracer:
 
             * for `"file"` output: overwrite the existing file or append to it (default: append)
             * for `"DB"` and `"R+DB"`: remove old database and create a new one or write into the old database (default: re-use)
+            * note: when overwrite is set to FALSE, other Rdt options are ignored
 
         * `synthetic.call.id` - (`TRUE`/`FALSE`) generate synthetic IDs for function calls/applications (default) or use SEXP pointers as their IDs.
 
