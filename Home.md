@@ -48,4 +48,4 @@ Running the promise tracer:
 
         * `synthetic.call.id` - (`TRUE`/`FALSE`) generate synthetic IDs for function calls/applications (default) or use SEXP pointers as their IDs.
 
-        * `indent.width`` - number of spaces used for indentation (when pretty printing)
+        * `indent.width` - number of spaces used for indentation (when pretty printing)
