@@ -1,4 +1,3 @@
-# Hook management
 ## Adding a new hook
 
 1. Add a new function pointer to `struct rdt_handler` in src/main/rdtrace.h. Its name has to start with `probe_`.
