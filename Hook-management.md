@@ -10,4 +10,4 @@
 2. Add hook implementations to it as static methods using the `DECL_HOOK` macro.
 3. Enable those hooks using the `REGISTER_HOOKS` macro. First argument is the tracer structure name, the rest are the hooks with `tr::` prepended. `tr` is just a `typedef` alias of the tracer structure created inside the macro to avoid repetition.
 
-For an example, see `src/library/rdt/src/rdt_noop.cpp`.
+**For an example, see `src/library/rdt/src/rdt_noop.cpp`.**
