@@ -1,4 +1,4 @@
-Magic incantations for configure scripts:
+Magic incantations for configure scripts and building:
 
 * Ubuntu 16.10 (Kondziu): 
     ```
