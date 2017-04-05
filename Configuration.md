@@ -1,0 +1,11 @@
+Magic incantations for configure scripts:
+
+* Ubuntu 16.10 (Kondziu): 
+    ```
+    ./configure --with-blas --with-lapack --without-ICU --without-x \
+                --without-tcltk --without-aqua --without-recommended-packages \
+                --without-internal-tzcode --with-included-gettext --enable-rdt \
+                CFLAGS="-g -O0"
+    make clean
+    make -j8 CFLAGS="-g -O0"
+    ```
