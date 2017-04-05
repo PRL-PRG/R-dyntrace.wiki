@@ -15,6 +15,6 @@ Magic incantations for configure scripts and building:
     ```
     ./configure --with-blas --with-lapack --without-ICU --without-x \
                 --without-tcltk --without-aqua --without-recommended-packages \
-            --without-internal-tzcode --with-included-gettext --enable-rdt
+                --without-internal-tzcode --with-included-gettext --enable-rdt
     ```
     (made by nohajc)
