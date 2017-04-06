@@ -68,7 +68,7 @@ Each of the declared methods corresponds to a RDT hook or it is used for special
 
 So, if you want to call `my_recorder_t::function_entry(...)`, you call `rec.function_entry_process(...)` (as we've seen in the example above).
 
-Note: Due to the way static polymorphism works in C++, all the methods that are part of `recorder_t` interface and call their respective implementations in derived classes via `impl()` (usually defined using the DELEGATE macro - see below) must have their counterparts defined even if they're empty. In other words, the fact that `recorder_t::function_entry_process` expects a specific derived implementation forces us to define that implementation in `my_recorder_t` and any other class we would decide to add. At the time of writing this wiki page, the above example contains all the needed methods.
+Note: Due to the way static polymorphism works in C++, all the methods that are part of `recorder_t` interface and call their respective implementations in derived classes via `impl()` (usually defined using the `DELEGATE` macro - see below) must have their counterparts defined even if they're empty. In other words, the fact that `recorder_t::function_entry_process` expects a specific derived implementation forces us to define that implementation in `my_recorder_t` and any other class we would decide to add. At the time of writing this wiki page, the above example contains all the needed methods.
 
 Before you can use your new recorder, you have to register it (in _rdt_promises.cpp_):
 ```C++
