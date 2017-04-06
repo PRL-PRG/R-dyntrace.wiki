@@ -136,7 +136,8 @@ public:
     sometype_t new_method_combo(const SEXP arg1, const SEXP arg2) {
         // Do something here
         ...
-        impl().new_method_combo_or_any_other_name(...) // This is the part where CRTP is really useful
+        // This is the part where CRTP becomes really useful
+        impl().new_method_combo_or_any_other_name(...)
         // Do some more stuff
         ...
         return something;
