@@ -104,7 +104,7 @@ This of course also requires modifications to `OutputFormat` enum and `get_confi
 ### Adding a new method to `recorder_t` interface
 If the existing methods aren't sufficient, we can add new ones. There are several options here:
 1. A method shared between all recorders (we define it in the base class)
-2. A method whose implementation is entirely dependent on the derived recorder (we use the DELEGATE macro - see below)
+2. A method whose implementation is entirely dependent on the derived recorder (we use the `DELEGATE` macro - see below)
 3. A combination of the first two: Part of the implementation is shared, the rest is not (see below)
 
 ```C++
