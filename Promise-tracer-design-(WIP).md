@@ -68,6 +68,8 @@ Each of the declared methods corresponds to a RDT hook or it is used for special
 
 So, if you want to call `my_recorder_t::function_entry(...)`, you call `rec.function_entry_process(...)` (as we've seen in the example above).
 
+Note: Due to the way static polymorphism works in C++, all the methods that are part of `recorder_t` interface and call their respective implementations in derived classes via `impl()` (usually defined using the DELEGATE macro - see below) must have their counterparts defined even if they're empty. In other words, the fact that `recorder_t::function_entry_process` expects a specific derived implementation forces us to define that implementation in `my_recorder_t` and any other class we would decide to add. At the time of writing this wiki page, the above example contains all the needed methods.
+
 Before you can use your new recorder, you have to register it (in _rdt_promises.cpp_):
 ```C++
 rdt_handler *setup_promises_tracing(SEXP options) {
@@ -100,5 +102,10 @@ rdt_handler *setup_promises_tracing(SEXP options) {
 This of course also requires modifications to `OutputFormat` enum and `get_config_from_R_options` function (_rdt_promises/tracer_conf.cpp_).
 
 ### Adding a new method to `recorder_t` interface
+If the existing methods aren't sufficient, we can add new ones. There are several options here:
+1. A method shared between all derived recorders (we define it in the base class)
+2. A method whose implementation is entirely dependent on the derived recorder (we use the DELEGATE macro - see below)
+3. A combination of the first two: Part of the implementation is shared, the rest is not (see below)
+
 
 ### The `compose` tracer
