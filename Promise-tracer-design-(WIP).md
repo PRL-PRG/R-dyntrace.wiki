@@ -14,19 +14,6 @@ DECL_HOOK(function_entry)(const SEXP call, const SEXP op, const SEXP rho) {
     STATE(fun_stack).push(info.call_id);
 
     rec.function_entry_process(info);
-
-    auto & fresh_promises = STATE(fresh_promises);
-    // Associate promises with call ID
-    for (auto arg_ref : info.arguments.all()) {
-        const arg_t & argument = arg_ref.get();
-        auto & promise = get<2>(argument);
-        auto it = fresh_promises.find(promise);
-
-        if (it != fresh_promises.end()) {
-            STATE(promise_origin)[promise] = info.call_id;
-            fresh_promises.erase(it);
-        }
-    }
 }
 ```
 
