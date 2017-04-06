@@ -43,3 +43,62 @@ This structure is subsequently passed into the `hook-name_process` method which 
 
 To avoid runtime cost of virtual calls (for calling the correct tracer implementation based on user configuration passed from R), we implement the recorder hierarchy using CRTP (http://eli.thegreenplace.net/2011/05/17/the-curiously-recurring-template-pattern-in-c).
 
+### Adding a new recorder
+If you want to implement a new recorder while reusing the existing interface, you'll need to create a derived class like this:
+
+```C++
+class my_recorder_t : public recorder_t<my_recorder_t> {
+public:
+    void init_recorder();
+    void start_trace();
+    void finish_trace();
+    void function_entry(const call_info_t & info);
+    void function_exit(const call_info_t & info);
+    void builtin_entry(const call_info_t & info);
+    void builtin_exit(const call_info_t & info);
+    void force_promise_entry(const prom_info_t & info);
+    void force_promise_exit(const prom_info_t & info);
+    void promise_created(const prom_id_t & prom_id);
+    void promise_lookup(const prom_info_t & info);
+    void unwind(const vector<call_id_t> &);
+};
+```
+
+Each of the declared methods corresponds to a RDT hook or it is used for special purposes like initialization and cleanup (the first three). All of these are exposed in the `recorder_t` interface under the same name but with `_process` appended (they could have the exact same name but that causes a false warning in CLion about shadowing non-virtual methods in derived classes).
+
+So, if you want to call `my_recorder_t::function_entry(...)`, you call `rec.function_entry_process(...)` (as we've seen in the example above).
+
+Before you can use your new recorder, you also have to register it (in _rdt_promises.cpp_):
+```C++
+rdt_handler *setup_promises_tracing(SEXP options) {
+    tracer_conf_t new_conf = get_config_from_R_options(options);
+    tracer_conf.update(new_conf);
+
+    rdt_handler *h = (rdt_handler *) malloc(sizeof(rdt_handler));
+    if (tracer_conf.output_format == OutputFormat::TRACE) {
+        *h = register_hooks_with<trace_recorder_t>();
+    }
+    else if (tracer_conf.output_format == OutputFormat::SQL) {
+        *h = register_hooks_with<sql_recorder_t>();
+    }
+    else if (tracer_conf.output_format == OutputFormat::PREPARED_SQL) {
+        *h = register_hooks_with<psql_recorder_t>();
+    }
+    // ADD THIS
+    // --------
+    else if (tracer_con.output_format == OutputFormat::MY_NEW_FORMAT) {
+        *h = register_hooks_with<my_recorder_t>();
+    }
+    // --------
+    else { // TRACE_AND_SQL
+        *h = register_hooks_with<compose<trace_recorder_t, sql_recorder_t>>();
+    }
+    ...
+}
+```
+
+This of course also requires modifications to `OutputFormat` enum and `get_config_from_R_options` function (_rdt_promises/tracer_conf.cpp_).
+
+### Adding a new method to `recorder_t` interface
+
+### The `compose` tracer
