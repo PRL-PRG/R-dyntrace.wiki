@@ -68,7 +68,7 @@ Each of the declared methods corresponds to a RDT hook or it is used for special
 
 So, if you want to call `my_recorder_t::function_entry(...)`, you call `rec.function_entry_process(...)` (as we've seen in the example above).
 
-Before you can use your new recorder, you also have to register it (in _rdt_promises.cpp_):
+Before you can use your new recorder, you have to register it (in _rdt_promises.cpp_):
 ```C++
 rdt_handler *setup_promises_tracing(SEXP options) {
     tracer_conf_t new_conf = get_config_from_R_options(options);
