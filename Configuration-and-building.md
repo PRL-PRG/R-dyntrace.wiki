@@ -1,6 +1,6 @@
 Magic incantations for configure scripts and building:
 
-* Ubuntu 16.10 (Kondziu): 
+* Ubuntu 16.10 (kondziu): 
     ```
     ./configure --with-blas --with-lapack --without-ICU --without-x \
                 --without-tcltk --without-aqua --without-recommended-packages \
