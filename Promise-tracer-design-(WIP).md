@@ -226,4 +226,4 @@ public:
 // Macros can help us (see SQL_COMPOSE in rdt_promises/trace_recorder.h).
 ```
 
-This tells the compiler that whenever someone instantiates `compose` with these two recorders, an alternative class definition will be used instead of the generic one. We can only override the whole class at once though. That's why all the methods have been moved to `compose_impl` which remains unchanged.
+This tells the compiler that whenever someone instantiates `compose` with these two recorders, an alternative class definition will be used instead of the generic one. C++ only lets us override the whole class at once though. That's why all the methods have been moved to `compose_impl` which remains unchanged.
