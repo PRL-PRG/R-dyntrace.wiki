@@ -149,3 +149,45 @@ public:
 ```
 
 ### The `compose` tracer
+The `compose` tracer is a wrapper class that enables us to combine multiple recorder functionalities.
+
+For example, we want to print the human readable trace along with corresponding SQL commands:
+```C++
+rdt_handler *setup_promises_tracing(SEXP options) {
+    ...
+    *h = register_hooks_with<compose<trace_recorder_t, sql_recorder_t>>();
+    // Instead of just register_hooks_with<trace_recorder_t>(); (or sql_recorder_t)
+    ...
+}
+```
+
+We can pass any number of existing recorders into `compose` class at instantiation. This is possible thanks to C++11's variadic templates.
+
+Upon construction, `compose` creates instances of all the specified recorder classes and stores them inside `std::tuple` (which is a generic heterogeneous list):
+
+```C++
+template<typename ...Rec> // Receive any number of types into a parameter pack
+class compose : public compose_impl<Rec...> {
+public:
+    std::tuple<Rec...> rec; // The parameter pack is expanded here (e.g. std::tuple<trace_recorder_t, sql_recorder_t>)
+};
+```
+
+As you can see, `compose` inherits from `compose_impl`. That is where the interface methods are defined. Basically, what we want for each compose recorder method, is to call all implementations in a sequence. For that purpose, we have the `COMPOSE` macro which generates methods with exactly this behavior.
+
+```C++
+template<typename ...Rec>
+class compose_impl : public recorder_t<compose<Rec...>> {
+    ...
+public:
+    COMPOSE(function_entry, call_info_t)
+    /* Expands to:
+    void function_entry(const call_info_t& info) {
+        tuple_for_each(this->impl().rec,
+                       [&info](auto& r) { r.function_entry(info); });
+    }
+    where tuple_for_each iterates over tuple elements, passing each into a given lambda function.
+    */
+    ...
+}
+```
