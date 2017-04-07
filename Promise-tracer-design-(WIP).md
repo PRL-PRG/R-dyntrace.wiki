@@ -219,8 +219,11 @@ class compose<trace_recorder_t, sql_recorder_t> : public compose_impl<trace_reco
 public:
     std::tuple<trace_recorder_t, sql_recorder_t> rec;
     // Here we override the parameter-less construction
+    // and pass the correct value into trace_recorder_t constructor
     compose() : rec(trace_recorder_t(true), sql_recorder_t()) {}
 }
+// For compose<sql_recorder_t, trace_recorder_t> we would have to repeat this because the parameter list is ordered.
+// Macros can help us (see SQL_COMPOSE in rdt_promises/trace_recorder.h).
 ```
 
 This tells the compiler that whenever someone instantiates `compose` with these two recorders, an alternative class definition will be used instead of the generic one. We can only override the whole class at once though. That's why all the methods have been moved to `compose_impl` which remains unchanged.
