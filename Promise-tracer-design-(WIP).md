@@ -148,7 +148,7 @@ public:
 }
 ```
 
-### The `compose` tracer
+### The `compose` recorder
 The `compose` tracer is a wrapper class that enables us to combine multiple recorder functionalities.
 
 For example, we want to print the human readable trace along with corresponding SQL commands:
@@ -191,3 +191,24 @@ public:
     ...
 }
 ```
+
+#### Specializing particular combinations of recorders used in `compose`
+You may be wondering why is the `compose` recorder split in two parts (data and methods). Why not just put all of it into one class?
+
+The motivation for this can be demonstrated on the following example.
+
+Suppose we want to generate an SQL script which will also contain human readable trace. In order for the script to be valid, all non-SQL parts have to be commented. We can start by modifying our `trace_recorder_t` class - adding a configuration option for commented output:
+
+```C++
+class trace_recorder_t : public recorder_t<trace_recorder_t> {
+    bool render_as_sql_comment;
+public:
+    trace_recorder_t(bool render_as_sql_comment = false) {
+        this->render_as_sql_comment = render_as_sql_comment;
+    }
+    ...
+```
+
+Now our constructor takes a `bool` flag but we must provide default value for it. All recorders must share the exact same interface and that includes the need for constructor which can be invoked without any arguments (`compose` recorder relies on this when it initializes the `rec` tuple).
+
+What we really want here, is a way to override the default `compose` recorder behavior for a particular combination of parameters (`<trace_recorder_t, sql_recorder_t`> in this case).
