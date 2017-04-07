@@ -211,4 +211,15 @@ public:
 
 Now our constructor takes a `bool` flag but we must provide default value for it. All recorders must share the exact same interface and that includes the need for constructor which can be invoked without any arguments (`compose` recorder relies on this when it initializes the `rec` tuple).
 
-What we really want here, is a way to override the default `compose` recorder behavior for a particular combination of parameters (`<trace_recorder_t, sql_recorder_t`> in this case).
+What we really want here is a way to override the default `compose` recorder behavior for a particular combination of parameters (`<trace_recorder_t, sql_recorder_t`> in this case) and that's where template specialization comes in:
+
+```C++
+template<>
+class compose<trace_recorder_t, sql_recorder_t> : public compose_impl<trace_recorder_t, sql_recorder_t> {
+public:
+    std::tuple<trace_recorder_t, sql_recorder_t> rec;
+    compose() : rec(trace_recorder_t(true), sql_recorder_t()) {} // Here we override the parameter-less construction
+}
+```
+
+This tells the compiler that whenever someone instantiates `compose` with these two recorders, an alternative class definition will be used instead of the generic one. We can only override the whole class at once though. That's why all the methods have been moved to `compose_impl` which will remain unchanged.
