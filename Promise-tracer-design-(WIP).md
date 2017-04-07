@@ -22,13 +22,13 @@ Notice the two lines where methods of `rec` object are called. This is the way w
 ## Recorders
 The `recorder_t` class (_rdt_promises/recorder.h_) is a base class for all recorders which implement various output types/formats. We have `trace_recorder_t` (_rdt_promises/trace_recorder.h_) that prints to R console or a file in a human readable form, `sql_recorder_t` that outputs a SQL script for populating a database with data from the trace (or populates that database directly), etc.
 
-All the tracers so far share the implementation of `SEXP` info extraction (it's in the base class).
+All the recorders so far share the implementation of `SEXP` info extraction (it's in the base class).
 
 For each hook, there's a method `hook-name_get_info` (e.g. `function_entry_get_info`) which collects the data from given R structures and gives back a C structure with the info we need.
 
 This structure is subsequently passed into the `hook-name_process` method which actually calls the concrete implementation in one of the derived recorder classes. So far, we only implement pretty-printing or SQL database creation from the collected data, but there are other possible uses. Individual recorders can implement on-the-fly analysis or data filtering, for example.
 
-To avoid runtime cost of virtual calls (for calling the correct tracer implementation based on user configuration passed from R), we implement the recorder hierarchy using CRTP (http://eli.thegreenplace.net/2011/05/17/the-curiously-recurring-template-pattern-in-c).
+To avoid runtime cost of virtual calls (for calling the correct recorder implementation based on user configuration passed from R), we implement the recorder hierarchy using CRTP (http://eli.thegreenplace.net/2011/05/17/the-curiously-recurring-template-pattern-in-c).
 
 ### Adding a new recorder
 If you want to implement a new recorder while reusing the existing interface, you'll need to create a derived class like this:
@@ -149,7 +149,7 @@ public:
 ```
 
 ### The `compose` recorder
-The `compose` tracer is a wrapper class that enables us to combine multiple recorder functionalities.
+The `compose` recorder is a wrapper class that enables us to combine multiple recorder functionalities.
 
 For example, we want to print the human readable trace along with corresponding SQL commands:
 ```C++
