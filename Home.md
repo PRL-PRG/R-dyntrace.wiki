@@ -69,12 +69,12 @@ We have a number of convenience functions for executing other functions (executo
 
     * `run.all.vignettes.from.package(package, executor)`
        
-       Example: `run.all.vignettes.from.package("grid", wrap.session.executor(trace.promises.sql)))`
+       Example: `run.all.vignettes.from.package("grid", wrap.session.executor(trace.promises.sql))`
 
     * `run.all.vignettes.from.packages(packages, executor)`
 
-       Example: `run.all.vignettes.from.packages(c("grid","dplyr"), wrap.session.executor(trace.promises.sql)))`
+       Example: `run.all.vignettes.from.packages(c("grid","dplyr"), wrap.session.executor(trace.promises.sql))`
 
     * `run.all.vignettes.from.all.packages(executor)`
 
-       Example: `run.all.vignettes.from.all.packages(wrap.session.executor(trace.promises.sql)))`
+       Example: `run.all.vignettes.from.all.packages(wrap.session.executor(trace.promises.sql))`
