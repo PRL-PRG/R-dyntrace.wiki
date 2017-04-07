@@ -193,7 +193,7 @@ public:
 ```
 
 #### Specializing particular combinations of recorders used in `compose`
-You may be wondering why is the `compose` recorder split in two parts (data and methods). Why not just put all of it into one class?
+You may be wondering why the `compose` recorder is split in two parts (data and methods). Why not just put all of it into one class?
 
 The motivation for this can be demonstrated on the following example.
 
