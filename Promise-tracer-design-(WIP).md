@@ -218,8 +218,9 @@ template<>
 class compose<trace_recorder_t, sql_recorder_t> : public compose_impl<trace_recorder_t, sql_recorder_t> {
 public:
     std::tuple<trace_recorder_t, sql_recorder_t> rec;
-    compose() : rec(trace_recorder_t(true), sql_recorder_t()) {} // Here we override the parameter-less construction
+    // Here we override the parameter-less construction
+    compose() : rec(trace_recorder_t(true), sql_recorder_t()) {}
 }
 ```
 
-This tells the compiler that whenever someone instantiates `compose` with these two recorders, an alternative class definition will be used instead of the generic one. We can only override the whole class at once though. That's why all the methods have been moved to `compose_impl` which will remain unchanged.
+This tells the compiler that whenever someone instantiates `compose` with these two recorders, an alternative class definition will be used instead of the generic one. We can only override the whole class at once though. That's why all the methods have been moved to `compose_impl` which remains unchanged.
