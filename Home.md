@@ -32,9 +32,9 @@ Running the promise tracer:
 
         * `output` specifies where to print out the data gathered from the execution. This can be:
 
-            * CONSOLE - print to the R interpreter (default, value = `'p'`)
-            * FILE - print to the file specified by `path` (value = `'f'`)
-            * DB - send to an SQLite database located at the path specified by `path` (value = `'d'`)
+            * `CONSOLE` - print to the R interpreter (default, value = `'p'`)
+            * `FILE` - print to the file specified by `path` (value = `'f'`)
+            * `DB` - send to an SQLite database located at the path specified by `path` (value = `'d'`)
             * a vector containig the values above, eg. `c(CONSOLE,DB)` (it's order sensitive, and you can replicate outputs, but the latter is not tested).
 
         * `format` specifies how the data will be formatted. This can be:
