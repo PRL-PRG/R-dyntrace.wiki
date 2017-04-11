@@ -17,7 +17,6 @@ Magic incantations for configure scripts and building:
                 --without-tcltk --without-aqua --without-recommended-packages \
                 --without-internal-tzcode --with-included-gettext --enable-rdt
     ```
-    (made by nohajc)
 
 * OSX 10.12 using Apple clang (fikovnik):
   
