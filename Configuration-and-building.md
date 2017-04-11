@@ -18,3 +18,10 @@ Magic incantations for configure scripts and building:
                 --without-internal-tzcode --with-included-gettext --enable-rdt
     ```
     (made by nohajc)
+
+* OSX 10.12 using Apple clang (fikovnik):
+  
+  ```
+  CFLAGS="-O0 -gdwarf-4 -g3" ./configure --with-blas --with-lapack --without-ICU --without-x --without-tcltk --without-aqua --without-recommended-packages --without-internal-tzcode --enable-rdt  
+  make
+  ```
