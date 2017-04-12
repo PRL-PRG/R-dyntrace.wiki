@@ -55,7 +55,7 @@ Running the promise tracer:
 
         * `indent.width` - number of spaces used for indentation (when pretty printing)
         * `include.configuration` - include configuration when rendering output (eg. create tables statements for SQL)
-        * `reload_state` - if not overwriting, then try to read the state of the tracer (function ids, promise ids etc.) out of the existing output, so that when new output gets appended, it's all consistent.
+        * `reload.state` - if not overwriting, then try to read the state of the tracer (function ids, promise ids etc.) out of the existing output, so that when new output gets appended, it's all consistent.
 
 Tracing vignettes:
 
