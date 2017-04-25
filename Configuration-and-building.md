@@ -24,3 +24,17 @@ Magic incantations for configure scripts and building:
   CFLAGS="-O0 -gdwarf-4 -g3" ./configure --with-blas --with-lapack --without-ICU --without-x --without-tcltk --without-aqua --without-recommended-packages --without-internal-tzcode --enable-rdt  
   make
   ```
+
+* Ubuntu (ginger)
+
+  ```
+  export CXX="g++ -std=c++14"
+    ./configure --with-blas --with-lapack --without-ICU --without-x \
+                --without-tcltk --without-aqua --without-recommended-packages \
+                --without-internal-tzcode --with-included-gettext --enable-rdt \
+                CFLAGS="-g -O0"
+    make clean
+    make -j8 CFLAGS="-g -O0"
+    ```
+
+    Explanation: for some reason, the `-std=...` flag is not passed
