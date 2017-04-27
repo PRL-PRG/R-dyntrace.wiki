@@ -8,6 +8,11 @@ Magic incantations for configure scripts and building:
                 CFLAGS="-g -O0"
     make clean
     make -j8 CFLAGS="-g -O0"
+
+    cd rdt-plugins/promises
+    cmake .
+    make
+    cd ../..
     ```
 
 * Arch Linux (4.10.5-1-ARCH) (licekto+nohajc):
@@ -27,14 +32,20 @@ Magic incantations for configure scripts and building:
 
 * Ubuntu (ginger)
 
-  ```
-  export CXX="g++ -std=c++14"
+    ```
+    export CXX="g++ -std=c++14"
+
     ./configure --with-blas --with-lapack --without-ICU --without-x \
                 --without-tcltk --without-aqua --without-recommended-packages \
                 --without-internal-tzcode --with-included-gettext --enable-rdt \
                 CFLAGS="-g -O0"
     make clean
     make -j8 CFLAGS="-g -O0"
+
+    cd rdt-plugins/promises
+    cmake .
+    make
+    cd ../..
     ```
 
     Explanation: for some reason, the `-std=...` flag is not passed
