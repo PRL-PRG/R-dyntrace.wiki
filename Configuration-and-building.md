@@ -11,7 +11,7 @@ Magic incantations for configure scripts and building:
 
     cd rdt-plugins/promises
     cmake .
-    make
+    make -j8 CFLAGS="-g -O0"
     cd ../..
     ```
 
@@ -44,7 +44,7 @@ Magic incantations for configure scripts and building:
 
     cd rdt-plugins/promises
     cmake .
-    make
+    make -j8 CFLAGS="-g -O0"
     cd ../..
     ```
 
