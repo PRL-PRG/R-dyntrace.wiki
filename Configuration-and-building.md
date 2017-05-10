@@ -10,6 +10,7 @@ Magic incantations for configure scripts and building:
     make -j8 CFLAGS="-g -O0"
 
     cd rdt-plugins/promises
+    make clean
     cmake .
     make -j8 CFLAGS="-g -O0"
     cd ../..
@@ -43,6 +44,7 @@ Magic incantations for configure scripts and building:
     make -j8 CFLAGS="-g -O0"
 
     cd rdt-plugins/promises
+    make clean
     cmake .
     make -j8 CFLAGS="-g -O0"
     cd ../..
