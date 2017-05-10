@@ -1,4 +1,6 @@
-```
+Run `bin/R`, then:
+
+```R
 id <- function(x) x
 inc <- function(x) x + 1
 rec <- function(f, x) if (x > 0) { f(x); Recall(f, x - 1) } else f(x)
