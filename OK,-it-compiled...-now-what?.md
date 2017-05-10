@@ -8,7 +8,7 @@ trace.promises.r(id(inc(1)))
 trace.promises.r(rec(id, 3))
 trace.promises.r(rec(print, 3))
 
-trace.promises.sql(id(inc(1)))
+trace.promises.sql(id(inc(1))) #writes to trace.sql
 
-trace.promises.db(id(inc(1)))
+trace.promises.db(id(inc(1))) #writes to trace.sqlite
 ```
