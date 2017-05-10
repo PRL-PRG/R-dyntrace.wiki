@@ -2,17 +2,19 @@ Magic incantations for configure scripts and building:
 
 * Ubuntu 16.10 (kondziu): 
     ```
+    export CPPFLAGS="-g -O0 -ggdb"
+    export CFLAGS="-g -O0 -ggdb"
+
     ./configure --with-blas --with-lapack --without-ICU --without-x \
                 --without-tcltk --without-aqua --without-recommended-packages \
-                --without-internal-tzcode --with-included-gettext --enable-rdt \
-                CFLAGS="-g -O0"
+                --without-internal-tzcode --with-included-gettext --enable-rdt
     make clean
-    make -j8 CFLAGS="-g -O0"
+    make -j8
 
     cd rdt-plugins/promises
     make clean
     cmake .
-    make -j8 CFLAGS="-g -O0"
+    make
     cd ../..
     ```
 
