@@ -2,8 +2,8 @@ Magic incantations for configure scripts and building:
 
 * Ubuntu 16.10 (kondziu): 
     ```
-    export CPPFLAGS="-g -O0 -ggdb"
-    export CFLAGS="-g -O0 -ggdb"
+    export CPPFLAGS="-g3 -O0 -ggdb"
+    export CFLAGS="-g3 -O0 -ggdb"
 
     ./configure --with-blas --with-lapack --without-ICU --without-x \
                 --without-tcltk --without-aqua --without-recommended-packages \
