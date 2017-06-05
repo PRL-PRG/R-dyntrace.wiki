@@ -54,3 +54,8 @@ Magic incantations for configure scripts and building:
     ```
 
     Explanation: for some reason, the `-std=...` flag is not passed
+
+Dependencies
+------------
+
+libcurl (libcurl4-gnutls)
