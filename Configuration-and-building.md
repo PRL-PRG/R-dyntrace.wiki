@@ -1,4 +1,14 @@
-Magic incantations for configure scripts and building:
+Configuration and building 
+==========================
+
+Prerequisites
+-------------
+
+libcurl (libcurl4-gnutls), cmake
+
+
+Magic incantations
+------------------
 
 * Ubuntu 16.04 (kondziu: lucoa/ginger): 
     ```
@@ -55,9 +65,3 @@ Magic incantations for configure scripts and building:
   CFLAGS="-O0 -gdwarf-4 -g3" ./configure --with-blas --with-lapack --without-ICU --without-x --without-tcltk --without-aqua --without-recommended-packages --without-internal-tzcode --enable-rdt  
   make
   ```
-    
-
-Dependencies
-------------
-
-libcurl (libcurl4-gnutls)
