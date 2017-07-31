@@ -1,6 +1,3 @@
-Configuration and building 
-==========================
-
 Prerequisites
 -------------
 
