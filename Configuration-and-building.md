@@ -63,3 +63,16 @@ Magic incantations
   CFLAGS="-O0 -gdwarf-4 -g3" ./configure --with-blas --with-lapack --without-ICU --without-x --without-tcltk --without-aqua --without-recommended-packages --without-internal-tzcode --enable-rdt  
   make
   ```
+
+Installing packages
+-------------------
+
+Install prerequisites for packages:
+- GSL (GNU Scientific Library) `sudo apt install gsl-bin libgsl-dbg libgsl-dev`
+- XML2 `sudo apt install xml2 libxml2-dev`
+- MPFR `sudo apt install libmpfr-dev libmpfr-doc libmpfr4 libmpfr4-dbg`
+
+Then run install script:
+```sh
+R_MAX_NUM_DLLS=614 bin/Rscript r-package-anthology.r
+```
