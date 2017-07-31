@@ -1,7 +1,7 @@
 Prerequisites
 -------------
 
-`libcurl (libcurl4-gnutls), cmake, sqlite3`
+`libcurl (libcurl4-gnutls), cmake, sqlite3, libsqlite3-dev`
 
 set `JAVA_PATH` or have `java` in `PATH`
 
