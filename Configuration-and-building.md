@@ -1,9 +1,37 @@
 Prerequisites
 -------------
 
-`libcurl (libcurl4-gnutls), cmake, sqlite3, libsqlite3-dev`
+```
+libcurl (libcurl4-gnutls) cmake sqlite3 libsqlite3-dev # promise tracer
+gsl-bin libgsl-dbg libgsl-dev xml2 libxml2-dev libmpfr-dev libmpfr-doc libmpfr4 libmpfr4-dbg # packages
+```
 
 set `JAVA_PATH` or have `java` in `PATH`
+
+The easy way
+------------
+
+The entire project:
+
+```
+./build.sh
+```
+
+Just the promise tracer module:
+```
+./build-tracer.sh
+```
+
+Post instalation:
+```
+./install_packages.sh
+./sanity_check.sh
+```
+
+Trace vignettes of 25 selected packages:
+```
+./run_vignettes.sh
+```
 
 Magic incantations
 ------------------
