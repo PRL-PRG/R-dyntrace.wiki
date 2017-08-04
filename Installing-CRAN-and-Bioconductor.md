@@ -32,7 +32,9 @@ install.packages(
   contriburl="file://ssd/QA/CRAN/contrib",    # where to get the packages from -- local directory
   lib="/data/R/libs/",                        # where to install packages to
   Ncpus=20,                                   # run in parallel using 20 cores
-  keep_outputs=T)                             # keeps outputs in ".out" files in current directory
+  keep_outputs=T,                             # keeps outputs in ".out" files in current directory
+  INSTALL_opts="--byte-compile"               # byte-compile packages
+)
 ```
 
 Some packages will fail to install. Sometimes package dependencies are not fully specified and some packages may fail to install because of it. We can try repeatedly to install not-yet-installed packages until a fixpoint. You can get a list of installed packages using:
