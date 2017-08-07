@@ -26,10 +26,11 @@ export R_LIBS=/data/R/libs/
 Then open up R and:
 
 ```R
+curls <- "file://ssd/QA/CRAN/contrib"         # where to get the packages from -- local directory
 ap <- available.packages(contriburl=curls)    # list of all available packages from the local mirror
 install.packages(
   pkgs=ap[,"Package"],                        # installs all available packages 
-  contriburl="file://ssd/QA/CRAN/contrib",    # where to get the packages from -- local directory
+  contriburl=curls,    
   lib="/data/R/libs/",                        # where to install packages to
   Ncpus=20,                                   # run in parallel using 20 cores
   keep_outputs=T,                             # keeps outputs in ".out" files in current directory
