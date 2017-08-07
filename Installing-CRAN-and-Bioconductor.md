@@ -26,7 +26,7 @@ export R_LIBS=/data/R/libs/
 Then open up R and:
 
 ```R
-curls <- "file://ssd/QA/CRAN/contrib"         # where to get the packages from -- local directory
+curls <- "file:///data/R/libs"         # where to get the packages from -- local directory
 ap <- available.packages(contriburl=curls)    # list of all available packages from the local mirror
 install.packages(
   pkgs=ap[,"Package"],                        # installs all available packages 
