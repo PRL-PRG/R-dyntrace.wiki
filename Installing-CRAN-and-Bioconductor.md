@@ -21,7 +21,7 @@ Set your `R_LIBS` to point to that directory:
 export R_LIBS=/data/R/libs/
 ```
 
-(TODO: set this variable in `run_vignettes.sh` etc.)
+(TODO: set this variable in `run_vignettes.sh` etc. and add it to metadata)
 
 Then open up R and:
 
