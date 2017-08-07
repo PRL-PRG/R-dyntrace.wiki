@@ -11,7 +11,7 @@ Before running R, make sure you have `DISPLAY` set for an available X server, so
 
 ```sh
 nohup Xvfb :6 -screen 0 1280x1024x24 >/dev/null 2>&1 &
-DISPLAY=:6
+export DISPLAY=:6
 ```
 
 Create a fresh directory where packages should be installed, eg. `/data/R/libs/`.
