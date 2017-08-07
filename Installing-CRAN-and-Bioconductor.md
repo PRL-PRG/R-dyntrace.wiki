@@ -1,7 +1,7 @@
 CRAN
 ====
 
-The directory where we want to install CRAN is `$CRAN_DIR`
+The directory where we want to download CRAN is `$CRAN_DIR`. This is not the directory where it is going to be installed, just where our local repository will be located.
 
 ```sh
 $ cd $CRAN_DIR
@@ -46,4 +46,16 @@ installed.packages()
 Bioconductor
 ============
 
-https://www.bioconductor.org/about/mirrors/mirror-how-to/
+The directory where we want to install Bioconductor is `$BIOC_DIR`. This is not the directory where it is going to be installed, just where our local repository will be located.
+
+```sh
+$ cd $BIOC_DIR
+rsync -zrtlv --delete master.bioconductor.org::release BIOC/packages/release
+rsync -zrtlv --delete master.bioconductor.org::devel/bioc BIOC/packages/devel
+```
+
+Sources
+=======
+
+1. Tomaš the All-knowing
+2. https://www.bioconductor.org/about/mirrors/mirror-how-to/
