@@ -1,6 +1,14 @@
 CRAN
 ====
 
+Installing system dependencies
+------------------------------
+
+http://statmath.wu.ac.at/AASC/debian/
+
+Downloading packages from CRAN
+------------------------------
+
 The directory where we want to download CRAN is `$CRAN_DIR`. This is not the directory where it is going to be installed, just where our local repository will be located.
 
 ```sh
