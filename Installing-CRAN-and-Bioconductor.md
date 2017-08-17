@@ -15,6 +15,10 @@ The directory where we want to download CRAN is `$CRAN_DIR`. This is not the dir
 $ cd $CRAN_DIR
 $ rsync -rtlzv --delete cran.r-project.org::CRAN/src/contrib .
 ```
+
+Installing Packages
+-------------------
+
 Before running R, make sure you have `DISPLAY` set for an available X server, some packages need it; so if you are running on a remote server, you can do:
 
 ```sh
