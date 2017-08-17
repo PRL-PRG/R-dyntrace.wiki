@@ -4,7 +4,27 @@ CRAN
 Installing system dependencies
 ------------------------------
 
-http://statmath.wu.ac.at/AASC/debian/
+A debian metapackage: http://statmath.wu.ac.at/AASC/debian/
+
+```
+sudo gdebi rcheckserver_2.15-54_amd64.deb
+```
+
+Installation problems:
+- `aasc-temf-site` etc.
+    * FIRST: (`mktexlsr`) install `texlive` and `install-info`
+    * THEN: http://statmath.wu.ac.at/AASC/debian/archive-amd64/
+- `mysql`: 
+
+List of ubuntu packages (`rcheck.sels`): <put link here>
+
+```
+sudo dpkg --set-selections < rcheck.sels
+sudo aptitude install
+sudo apt-get dselect-upgrade
+```
+
+Blind leading the blind?
 
 Downloading packages from CRAN
 ------------------------------
@@ -12,7 +32,8 @@ Downloading packages from CRAN
 The directory where we want to download CRAN is `$CRAN_DIR`. This is not the directory where it is going to be installed, just where our local repository will be located.
 
 ```sh
-$ cd $CRAN_DIR
+$ export CRAN_DIR="/data/kondziu/CRAN"
+$ mkdir -p $CRAN_DIR
 $ rsync -rtlzv --delete cran.r-project.org::CRAN/src/contrib .
 ```
 
