@@ -93,7 +93,7 @@ Missing packages:
   gdebi mysql-apt-config_0.8.7-1_all.deb
   sudo apt-get update
   ```
-### Install metapackage
+#### Install metapackage
 
 Install the debian `rcheck` metapackage for all OS dependencies: http://statmath.wu.ac.at/AASC/debian/
 
