@@ -7,14 +7,39 @@ Installing system dependencies
 A debian metapackage: http://statmath.wu.ac.at/AASC/debian/
 
 ```
+wget http://statmath.wu.ac.at/AASC/debian/rcheckserver_2.15-54_amd64.deb
+sudo apt-get install gdebi
 sudo gdebi rcheckserver_2.15-54_amd64.deb
 ```
 
 Installation problems:
+- I had to pin my repos in order to get some of the packages that are not in `stretch` from older distros:
+
+    
+```
+```
+```
+```
+
 - `aasc-temf-site` etc.
     * FIRST: (`mktexlsr`) install `texlive` and `install-info`
     * THEN: http://statmath.wu.ac.at/AASC/debian/archive-amd64/
-- `mysql`: 
+        ```
+          wget \
+            http://statmath.wu.ac.at/AASC/debian/archive-amd64/aasc-base_0.5-4_all.deb \
+            http://statmath.wu.ac.at/AASC/debian/archive-amd64/aasc-texmf-site_20070427-1_all.deb \
+            http://statmath.wu.ac.at/AASC/debian/archive-amd64/openbugs_3.2.1-1_amd64.deb \
+            wget http://statmath.wu.ac.at/AASC/debian/archive-amd64/mosek_6.0.0.135-2_amd64.deb
+
+          sudo gdebi \
+            aasc-base_0.5-4_all.deb \
+            aasc-texmf-site_20070427-1_all.deb \
+            openbugs_3.2.1-1_amd64.deb \
+            mosek_6.0.0.135-2_amd64.deb
+       ```
+            
+    * IF aasc-textmf-site is broken, the n edit `/var/lib/dpkg/info/aasc-texmf-site.postinst` file: the path to `/usr/local/share/info/texmf-lg.info.gz` is wrong (give full path). Then: `sudo dpkg --configure -a`
+- `mysql`: install the deb containing the repo config: https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/#apt-repo-fresh-install
 
 List of ubuntu packages (`rcheck.sels`): <put link here>
 
