@@ -65,26 +65,37 @@ Missing packages:
        http://statmath.wu.ac.at/AASC/debian/archive-amd64/openbugs_3.2.1-1_amd64.deb \
        http://statmath.wu.ac.at/AASC/debian/archive-amd64/mosek_6.0.0.135-2_amd64.deb
 
-       sudo gdebi  aasc-base_0.5-4_all.deb
-       sudo gdebi  aasc-texmf-site_20070427-1_all.deb # see below in case of problems
-       sudo gdebi  openbugs_3.2.1-1_amd64.deb
-       sudo gdebi  mosek_6.0.0.135-2_amd64.deb
-       ```
+  sudo gdebi  aasc-base_0.5-4_all.deb
+  sudo gdebi  aasc-texmf-site_20070427-1_all.deb # see below in case of problems
+  sudo gdebi  openbugs_3.2.1-1_amd64.deb
+  sudo gdebi  mosek_6.0.0.135-2_amd64.deb
+  ```
             
 - If (or... when inadvertantly) `aasc-textmf-site` breaks on install with the message:
 
-  then edit `/var/lib/dpkg/info/aasc-texmf-site.postinst` file: the path to `/usr/local/share/info/texmf-lg.info.gz` is wrong (give full path). 
+  ```
+  install-info: No such file or directory for texmf-lg.info.gz
+  dpkg: error processing package aasc-texmf-site (--install):
+  subprocess installed post-installation script returned error exit status 1
+  Errors were encountered while processing:
+  aasc-texmf-site
+  ```
+
+  Edit `/var/lib/dpkg/info/aasc-texmf-site.postinst`,
+  the path to `/usr/local/share/info/texmf-lg.info.gz` is wrong (give full path). 
 
   Then: `sudo dpkg --configure -a`
 
 - `mysql`: install the deb containing the repo config: https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/#apt-repo-fresh-install
 
-    ```
-    wget https://dev.mysql.com/get/mysql-apt-config_0.8.7-1_all.deb
-    gdebi mysql-apt-config_0.8.7-1_all.deb
-    sudo apt-get update
-    ```
-- Finally, use the debian `rcheck` metapackage: http://statmath.wu.ac.at/AASC/debian/
+  ```
+  wget https://dev.mysql.com/get/mysql-apt-config_0.8.7-1_all.deb
+  gdebi mysql-apt-config_0.8.7-1_all.deb
+  sudo apt-get update
+  ```
+### Install metapackage
+
+Install the debian `rcheck` metapackage for all OS dependencies: http://statmath.wu.ac.at/AASC/debian/
 
 ```
 sudo apt-get update
