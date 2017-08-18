@@ -123,10 +123,11 @@ sudo apt-get install ttf-kochi-gothic
 sudo apt-get install libmysqlclient-dev libmariadb-client-lgpl-dev-compat libmariadb-dev
 
 sudo apt-get install libmariadb-client-lgpl-dev # this conflicts...
+```
 
 ### Ubuntu
 
-List of ubuntu packages (`rcheck.sels`): <put link here>
+List of ubuntu packages (`rcheck.sels`): https://github.com/PRL-PRG/R-dyntrace/wiki/Ubuntu-Package-List
 
 ```
 sudo dpkg --set-selections < rcheck.sels
@@ -135,7 +136,6 @@ sudo apt-get dselect-upgrade
 ```
 
 Blind leading the blind?
-
 
 ## Downloading packages from CRAN
 
