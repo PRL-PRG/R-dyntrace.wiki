@@ -183,34 +183,21 @@ CRAN_SOURCES <- Sys.getenv("CRAN_SOURCES")
 R_LIBS <- Sys.getenv("R_LIBS")
 
 contrib.url <- paste("file://", CRAN_SOURCES, "/contrib/", sep="")
-all.packagesp <- available.packages(contriburl=contrib.url)
+all.packages <- available.packages(contriburl=contrib.url)
 packages <- all.packages[,"Package"]
 
 install.all.of.these <- function(packages) {
     install.packages(
-        pkgs=packages,
-        contriburl=contrib_url,
-        lib=R_LIB,
-        Ncpus=20,
-        keep_outputs=T,
-        INSTALL_opts="--byte-compile")
+        pkgs=packages,                       # which packages to install
+        contriburl=contrib.url,              # where to install packages from
+        lib=R_LIBS,                          # where to install packages to
+        Ncpus=20,                            # run in parallel using 20 cores
+        keep_outputs=T,                      # keeps outputs in ".out" files in current directory
+        INSTALL_opts="--byte-compile")       # byte-compile packages
 }
 
+write(packages, "packages_to_install_0")
 install.all.of.these(packages)
-```
-
-
-```R
-curls <- "file:///data/R/libs"         # where to get the packages from -- local directory
-ap <- available.packages(contriburl=curls)    # list of all available packages from the local mirror
-install.packages(
-  pkgs=ap[,"Package"],                        # installs all available packages 
-  contriburl=curls,    
-  lib="/data/R/libs/",                        # where to install packages to
-  Ncpus=20,                                   # run in parallel using 20 cores
-  keep_outputs=T,                             # keeps outputs in ".out" files in current directory
-  INSTALL_opts="--byte-compile"               # byte-compile packages
-)
 ```
 
 Some packages will fail to install. Sometimes package dependencies are not fully specified and some packages may fail to install because of it. We can try repeatedly to install not-yet-installed packages until a fixpoint. You can get a list of installed packages using:
