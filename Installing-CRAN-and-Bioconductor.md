@@ -6,7 +6,6 @@
 
 #### Installation prerequisites
 
-
 I had to pin my repos in order to get some of the packages that are not in `stretch` from older distros:
 
 `/etc/apt/sources.list:`
@@ -48,6 +47,12 @@ Package: *
 Pin: release o=Debian a=wheezy
 Pin-Priority: 200
 
+```
+
+I used `gdebi` throughout, so install that. The alternative is to use `dpkg -i` instead.
+
+```
+sudo apt-get install gdebi
 ```
 
 Missing packages:
@@ -100,7 +105,6 @@ Install the debian `rcheck` metapackage for all OS dependencies: http://statmath
 ```
 sudo apt-get update
 wget http://statmath.wu.ac.at/AASC/debian/rcheckserver_2.15-54_amd64.deb
-sudo apt-get install gdebi
 sudo gdebi rcheckserver_2.15-54_amd64.deb
 ```
 
