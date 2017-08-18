@@ -15,10 +15,45 @@ sudo gdebi rcheckserver_2.15-54_amd64.deb
 Installation problems:
 - I had to pin my repos in order to get some of the packages that are not in `stretch` from older distros:
 
+`/etc/apt/sources.list:`
     
 ```
+# deb http://ftp.debian.cz/debian stretch main
+
+deb http://ftp.debian.cz/debian stretch main
+deb-src http://ftp.debian.cz/debian stretch main
+
+deb http://security.debian.org/debian-security stretch/updates main
+deb-src http://security.debian.org/debian-security stretch/updates main
+
+# stretch-updates, previously known as 'volatile'
+deb http://ftp.debian.cz/debian stretch-updates main
+deb-src http://ftp.debian.cz/debian stretch-updates main
+
+# older release for older packages (pinned)
+deb http://ftp.debian.cz/debian jessie main
+deb-src http://ftp.debian.cz/debian jessie main
+
+# even older release for even older packages (pinned)
+deb http://ftp.debian.cz/debian wheezy main
+deb-src http://ftp.debian.cz/debian wheezy main
 ```
+
+`/etc/apt/preferences:`
+
 ```
+Package: *
+Pin: release o=Debian a=stretch
+Pin-Priority: 700
+
+Package: *
+Pin: release o=Debian a=jessie
+Pin-Priority: 300
+
+Package: *
+Pin: release o=Debian a=wheezy
+Pin-Priority: 200
+
 ```
 
 - `aasc-temf-site` etc.
