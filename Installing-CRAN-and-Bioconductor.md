@@ -97,6 +97,7 @@ Missing packages:
   wget https://dev.mysql.com/get/mysql-apt-config_0.8.7-1_all.deb
   gdebi mysql-apt-config_0.8.7-1_all.deb
   sudo apt-get update
+
   ```
 #### Install metapackage
 
@@ -107,6 +108,17 @@ sudo apt-get update
 wget http://statmath.wu.ac.at/AASC/debian/rcheckserver_2.15-54_amd64.deb
 sudo gdebi rcheckserver_2.15-54_amd64.deb
 ```
+
+#### Alternatively install the packages independently
+
+```
+sudo apt-get update
+
+sudo apt-get install subversion calibre rsync anacron xvfb xkb-data build-essential gfortran libreadline-dev time libglu1-mesa-dev xorg-dev bwidget fftw-dev graphviz-dev lam-runtime lam4-dev libboost-dev libgdal-dev libgmp3-dev libgsl-dev libperl-dev portaudio19-dev libquantlib0-dev pvm-dev libgtk2.0-dev libxml2-dev libhdf5-serial-dev imagemagick ttf-sjfonts ggobi libsprng2-dev libproj-dev dieharder libdieharder-dev libgd2-xpm-dev wordnet-dev poppler-utils locate libglade2-dev texlive-full ess auctex r-base r-recommended aasc-texmf-site jags libicu-dev libspreadsheet-parseexcel-perl libtext-csv-xs-perl libqt4-dev libxslt1-dev ant kdelibs5-dev xclip libmpfr-dev libtiff5-dev libitpp-dev xserver-xorg iwidgets4 libdb-dev noweb libfftw3-dev libprotobuf-dev libprotoc-dev protobuf-compiler libarmadillo-dev libmagickwand-dev libmpich-dev libopenmpi-dev openmpi-bin libudunits2-dev coinor-libsymphony-dev libscalapack-mpi-dev pari-gp qpdf libgeos-dev lua5.1 liblua5.2-dev libnetcdf-dev netcdf-bin libmpc-dev coinor-libclp-dev libjpeg-dev libboost-program-options-dev highlight libraptor2-dev default-jdk libglpk-dev openbugs libc6-dev-i386 libev-dev cmake mosek tk-table heirloom-mailx liboctave-dev libsndfile-dev libapparmor-dev coinor-libcgl-dev coinor-libosi-dev python-dev libpoppler-glib-dev python-pygments rst2pdf python-mechanize mongodb gdal-bin biber tcl-dev tk-dev python-numpy libhiredis-dev libnlopt-dev pandoc libv8-dev libzmq3-dev curl libapt-pkg-dev libsasl2-dev pandoc-citeproc librdf-dev ipython libsbml-dev saga libboost-regex-dev libboost-system-dev libsodium-dev libboost-iostreams-dev libpoppler-cpp-dev libhunspell-dev libimage-exiftool-perl libmagick++-dev
+
+sudo apt-get install ttf-kochi-gothic
+
+sudo apt-get install libmysqlclient-dev libmariadb-client-lgpl-dev
 
 ### Ubuntu
 
