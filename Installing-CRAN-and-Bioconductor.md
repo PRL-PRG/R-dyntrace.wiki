@@ -118,7 +118,9 @@ sudo apt-get install subversion calibre rsync anacron xvfb xkb-data build-essent
 
 sudo apt-get install ttf-kochi-gothic
 
-sudo apt-get install libmysqlclient-dev libmariadb-client-lgpl-dev
+sudo apt-get install libmysqlclient-dev libmariadb-client-lgpl-dev-compat libmariadb-dev
+
+sudo apt-get install libmariadb-client-lgpl-dev # this conflicts...
 
 ### Ubuntu
 
