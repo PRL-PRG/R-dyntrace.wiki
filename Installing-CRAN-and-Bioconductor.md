@@ -166,7 +166,39 @@ mkdir -p $R_LIBS
 
 (TODO: set this variable in `run_vignettes.sh` etc. and add it to metadata)
 
+Set all relevant environmental variables:
+
+```
+export R_COMPILE_PKGS=1
+export R_DISABLE_BYTECODE=0
+export R_ENABLE_JIT=0
+export R_KEEP_PKG_SOURCE=yes
+```
+
 Then open up R and:
+
+```R
+
+CRAN_SOURCES <- Sys.getenv("CRAN_SOURCES")
+R_LIBS <- Sys.getenv("R_LIBS")
+
+contrib.url <- paste("file://", CRAN_SOURCES, "/contrib/", sep="")
+all.packagesp <- available.packages(contriburl=contrib.url)
+packages <- all.packages[,"Package"]
+
+install.all.of.these <- function(packages) {
+    install.packages(
+        pkgs=packages,
+        contriburl=contrib_url,
+        lib=R_LIB,
+        Ncpus=20,
+        keep_outputs=T,
+        INSTALL_opts="--byte-compile")
+}
+
+install.all.of.these(packages)
+```
+
 
 ```R
 curls <- "file:///data/R/libs"         # where to get the packages from -- local directory
