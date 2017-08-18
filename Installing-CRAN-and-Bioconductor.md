@@ -1,19 +1,13 @@
-CRAN
-====
+# CRAN
 
-Installing system dependencies
-------------------------------
+## Installing system dependencies
 
-A debian metapackage: http://statmath.wu.ac.at/AASC/debian/
+### Debian
 
-```
-wget http://statmath.wu.ac.at/AASC/debian/rcheckserver_2.15-54_amd64.deb
-sudo apt-get install gdebi
-sudo gdebi rcheckserver_2.15-54_amd64.deb
-```
+#### Installation prerequisites
 
-Installation problems:
-- I had to pin my repos in order to get some of the packages that are not in `stretch` from older distros:
+
+I had to pin my repos in order to get some of the packages that are not in `stretch` from older distros:
 
 `/etc/apt/sources.list:`
     
@@ -56,32 +50,50 @@ Pin-Priority: 200
 
 ```
 
-- `aasc-temf-site` etc.
-    * FIRST: (`mktexlsr`) install `texlive` and `install-info`
-        ```
-        sudo apt-get install texlive install-info
-        ```
-    * THEN: http://statmath.wu.ac.at/AASC/debian/archive-amd64/
-        ```
-        wget \
-            http://statmath.wu.ac.at/AASC/debian/archive-amd64/aasc-base_0.5-4_all.deb \
-            http://statmath.wu.ac.at/AASC/debian/archive-amd64/aasc-texmf-site_20070427-1_all.deb \
-            http://statmath.wu.ac.at/AASC/debian/archive-amd64/openbugs_3.2.1-1_amd64.deb \
-            wget http://statmath.wu.ac.at/AASC/debian/archive-amd64/mosek_6.0.0.135-2_amd64.deb
+Missing packages:
+
+- install `texlive` and `install-info` (needed for `mktexlsr` in `textmf`)
+
+  ```
+  sudo apt-get install texlive install-info
+  ```
+
+- install missing packages from  http://statmath.wu.ac.at/AASC/debian/archive-amd64/
+  ```
+  wget http://statmath.wu.ac.at/AASC/debian/archive-amd64/aasc-base_0.5-4_all.deb \
+       http://statmath.wu.ac.at/AASC/debian/archive-amd64/aasc-texmf-site_20070427-1_all.deb \
+       http://statmath.wu.ac.at/AASC/debian/archive-amd64/openbugs_3.2.1-1_amd64.deb \
+       http://statmath.wu.ac.at/AASC/debian/archive-amd64/mosek_6.0.0.135-2_amd64.deb
 
        sudo gdebi  aasc-base_0.5-4_all.deb
-       sudo gdebi  aasc-texmf-site_20070427-1_all.deb
+       sudo gdebi  aasc-texmf-site_20070427-1_all.deb # see below in case of problems
        sudo gdebi  openbugs_3.2.1-1_amd64.deb
        sudo gdebi  mosek_6.0.0.135-2_amd64.deb
        ```
             
-    * IF aasc-textmf-site is broken, the n edit `/var/lib/dpkg/info/aasc-texmf-site.postinst` file: the path to `/usr/local/share/info/texmf-lg.info.gz` is wrong (give full path). Then: `sudo dpkg --configure -a`
+- If (or... when inadvertantly) `aasc-textmf-site` breaks on install with the message:
+
+  then edit `/var/lib/dpkg/info/aasc-texmf-site.postinst` file: the path to `/usr/local/share/info/texmf-lg.info.gz` is wrong (give full path). 
+
+  Then: `sudo dpkg --configure -a`
+
 - `mysql`: install the deb containing the repo config: https://dev.mysql.com/doc/mysql-apt-repo-quick-guide/en/#apt-repo-fresh-install
 
     ```
     wget https://dev.mysql.com/get/mysql-apt-config_0.8.7-1_all.deb
     gdebi mysql-apt-config_0.8.7-1_all.deb
+    sudo apt-get update
     ```
+- Finally, use the debian `rcheck` metapackage: http://statmath.wu.ac.at/AASC/debian/
+
+```
+sudo apt-get update
+wget http://statmath.wu.ac.at/AASC/debian/rcheckserver_2.15-54_amd64.deb
+sudo apt-get install gdebi
+sudo gdebi rcheckserver_2.15-54_amd64.deb
+```
+
+### Ubuntu
 
 List of ubuntu packages (`rcheck.sels`): <put link here>
 
@@ -93,8 +105,7 @@ sudo apt-get dselect-upgrade
 
 Blind leading the blind?
 
-Downloading packages from CRAN
-------------------------------
+## Downloading packages from CRAN
 
 The directory where we want to download CRAN is `$CRAN_DIR`. This is not the directory where it is going to be installed, just where our local repository will be located.
 
@@ -104,8 +115,7 @@ $ mkdir -p $CRAN_DIR
 $ rsync -rtlzv --delete cran.r-project.org::CRAN/src/contrib .
 ```
 
-Installing Packages
--------------------
+## Installing Packages
 
 Before running R, make sure you have `DISPLAY` set for an available X server, some packages need it; so if you are running on a remote server, you can do:
 
