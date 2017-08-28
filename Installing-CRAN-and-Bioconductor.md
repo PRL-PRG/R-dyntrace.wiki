@@ -145,6 +145,21 @@ sudo apt-get install libmariadb-client-lgpl-dev # this conflicts...
 sudo apt-get install libssl-dev libssh2-1-dev # these were not listed in the metapackage, but are required
 ```
 
+`OpenBUGS` requires manual installation, AFAIK:
+
+```
+PPWD="$PWD"
+mkdir /tmp/OpenBUGS
+cd /tmp/OpenBUGS
+wget 'http://www.openbugs.net/w/OpenBUGS_3_2_3?action=AttachFile&do=get&target=OpenBUGS-3.2.3.tar.gz' -O OpenBUGS-3.2.3.tar.gz
+tar zxvf OpenBUGS-3.2.3.tar.gz
+cd OpenBUGS-3.2.3
+./configure
+make
+sudo make install
+cd "$PPWD"
+```
+
 ### Ubuntu
 
 List of ubuntu packages (`rcheck.sels`): https://github.com/PRL-PRG/R-dyntrace/wiki/Ubuntu-Package-List
