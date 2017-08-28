@@ -140,9 +140,11 @@ sudo apt-get install ttf-kochi-gothic
 
 sudo apt-get install libmysqlclient-dev libmariadb-client-lgpl-dev-compat libmariadb-dev
 
-sudo apt-get install libmariadb-client-lgpl-dev # this conflicts...
+# these were not listed in the metapackage, but are required
+sudo apt-get install libssl-dev libssh2-1-dev gdal-bin libgdal-dev 
 
-sudo apt-get install libssl-dev libssh2-1-dev # these were not listed in the metapackage, but are required
+# this conflicts...
+sudo apt-get install libmariadb-client-lgpl-dev 
 ```
 
 `OpenBUGS` requires manual installation, AFAIK:
