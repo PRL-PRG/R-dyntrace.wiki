@@ -142,7 +142,7 @@ sudo apt-get install libmysqlclient-dev libmariadb-client-lgpl-dev-compat libmar
 
 sudo apt-get install libmariadb-client-lgpl-dev # this conflicts...
 
-sudo apt-get install libssl-dev # these were not listed in the metapackage, but are required
+sudo apt-get install libssl-dev libssh2-1-dev # these were not listed in the metapackage, but are required
 ```
 
 ### Ubuntu
