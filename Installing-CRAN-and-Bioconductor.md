@@ -220,10 +220,11 @@ write(packages, "packages_to_install_0")
 install.all.of.these(packages)
 ```
 
-Some packages will fail to install. Sometimes package dependencies are not fully specified and some packages may fail to install because of it. We can try repeatedly to install not-yet-installed packages until a fixpoint. You can get a list of installed packages using:
+Some packages will fail to install. Sometimes package dependencies are not fully specified and some packages may fail to install because of it. We can try repeatedly to install not-yet-installed packages until a fixpoint. You can get a list of installed packages and compare them against all apckages using:
 
 ```R
-installed.packages() 
+already.installed <- installed.packages()
+packages <- setdiff(all.packages[,"Package"], already.installed[,"Package"])
 ```
 
 Bioconductor
