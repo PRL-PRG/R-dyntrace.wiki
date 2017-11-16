@@ -40,3 +40,9 @@ Build the promise tracer lib:
 R-dyntrace/bin/R CMD INSTALL promisedyntracer
 ```
 
+Getting analysis scripts:
+
+```sh
+git@github.com:PRL-PRG/promise-dyntracing-experiment.git
+```
+
