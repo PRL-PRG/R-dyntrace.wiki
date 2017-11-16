@@ -17,7 +17,7 @@ sudo make install
 openssl version -a
 ```
 
-## The easy way
+## Building
 
 Getting the code:
 
