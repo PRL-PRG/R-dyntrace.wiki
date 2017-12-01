@@ -46,3 +46,18 @@ Getting analysis scripts:
 git@github.com:PRL-PRG/promise-dyntracing-experiment.git
 ```
 
+
+
+## SSL PROBLEMS 
+
+```
+openssl version
+wget https://www.openssl.org/source/openssl-1.1.0g.tar.gz
+tar -zxf openssl-1.1.0g.tar.gz
+cd openssl-1.1.0g
+./configure
+make
+make test
+sudo make install
+cd ..
+```
