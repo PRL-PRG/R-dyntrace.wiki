@@ -247,12 +247,19 @@ packages <- setdiff(all.packages[,"Package"], already.installed[,"Package"])
 Bioconductor
 ============
 
-The directory where we want to install Bioconductor is `$BIOC_DIR`. This is not the directory where it is going to be installed, just where our local repository will be located.
+The directory where we want to install Bioconductor is `$BIOC_SOURCES`. This is not the directory where it is going to be installed, just where our local repository will be located.
 
 ```sh
-$ cd $BIOC_DIR
-rsync -zrtlv --delete master.bioconductor.org::release BIOC/packages/release
-rsync -zrtlv --delete master.bioconductor.org::devel/bioc BIOC/packages/devel
+export BIOC_SOURCES="/data/kondziu/R/BIOC"
+mkdir -p "$BIOC_SOURCES"
+```
+
+Then:
+
+```sh
+mkdir -p $BIOC_SOURCES/packages/{release,devel}
+rsync -zrtlv --delete master.bioconductor.org::release $BIOC_SOURCES/packages/release
+rsync -zrtlv --delete master.bioconductor.org::devel/bioc $BIOC_SOURCES/packages/devel
 ```
 
 Sources
