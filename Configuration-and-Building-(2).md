@@ -4,19 +4,6 @@
 
 - `openssl 1.1.0`
 
-Installing openssl on Ubuntu 16.04:
-
-```sh
-wget https://www.openssl.org/source/openssl-1.1.0f.tar.gz
-tar xzvf openssl-1.1.0f.tar.gz
-cd openssl-1.1.0f
-./config -Wl,--enable-new-dtags,-rpath,'$(LIBRPATH)'
-sudo make
-sudo make install
-
-openssl version -a
-```
-
 ## Building
 
 Getting the code:
@@ -46,7 +33,15 @@ Getting analysis scripts:
 git@github.com:PRL-PRG/promise-dyntracing-experiment.git
 ```
 
+## Running the tracer
+```
+library(promisedyntracer)
+dyntracer <- create_dyntracer('db.sqlite', verbose=TRUE) # db.sqlite should not exist yet
 
+dyntrace(dyntracer, 2 + 2)
+
+destroy_dyntracer(dyntracer)
+```
 
 ## SSL PROBLEMS 
 
