@@ -36,7 +36,9 @@ git@github.com:PRL-PRG/promise-dyntracing-experiment.git
 ## Running the tracer
 ```
 library(promisedyntracer)
-dyntracer <- create_dyntracer('db.sqlite', verbose=TRUE) # db.sqlite should not exist yet
+
+# db.sqlite should not exist yet
+dyntracer <- create_dyntracer('db.sqlite', verbose=TRUE)
 
 dyntrace(dyntracer, 2 + 2)
 
