@@ -245,14 +245,19 @@ install.all.of.these <- function(packages) {
         lib=R_LIBS,                          # where to install packages to
         Ncpus=20,                            # run in parallel using 20 cores
         keep_outputs=T,                      # keeps outputs in ".out" files in current directory
-        INSTALL_opts="--byte-compile")       # byte-compile packages
+        INSTALL_opts=c(
+            "--byte-compile",                # byte-compile packages
+            "--example",                     # extract and keep examples
+            "--install-tests",               # copy and retain test directory for the package
+            "--with-keep.source",            # keep line numbers
+            "--no-multiarch"))                
 }
 
 write(packages, "packages_to_install_0")
 install.all.of.these(packages)
 ```
 
-Some packages will fail to install. Sometimes package dependencies are not fully specified and some packages may fail to install because of it. We can try repeatedly to install not-yet-installed packages until a fixpoint. You can get a list of installed packages and compare them against all apckages using:
+Some packages will fail to install. Sometimes package dependencies are not fully specified and some packages may fail to install because of it. We can try repeatedly to install not-yet-installed packages until a fixpoint. You can get a list of installed packages and compare them against all packages using:
 
 ```R
 already.installed <- installed.packages()
