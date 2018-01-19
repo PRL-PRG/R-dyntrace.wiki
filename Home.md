@@ -3,7 +3,6 @@ Welcome to the R-dyntrace wiki!
 Running the promise tracer:
 
 * Convenience functions:
-
     * `trace.promises.r(expression)`
     * `trace.promises.file(expression, path="trace.txt")` 
     * `trace.promises.sql(expression, path="trace.sql")`
@@ -21,10 +20,10 @@ Running the promise tracer:
 
         Apart from the promise tracer, there is also `debug`, `noop`, `specialsxp` and `default`:
 
-            * The `debug` tracer prints out     `R_inspect` for encountered SEXPs, 
-            * `default` prints out rudimentary information about each SEXP, 
-            * `specialsxp` collects usage statistics about calls of special functions,
-            * `noop` does exactly what it says on the tin.
+        * The `debug` tracer prints out     `R_inspect` for encountered SEXPs, 
+        * `default` prints out rudimentary information about each SEXP, 
+        * `specialsxp` collects usage statistics about calls of special functions,
+        * `noop` does exactly what it says on the tin.
 
     * Parameters for the promise tracer:
 
