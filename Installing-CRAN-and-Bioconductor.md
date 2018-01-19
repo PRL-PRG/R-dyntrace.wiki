@@ -250,7 +250,13 @@ install.all.of.these <- function(packages) {
             "--example",                     # extract and keep examples
             "--install-tests",               # copy and retain test directory for the package
             "--with-keep.source",            # keep line numbers
-            "--no-multiarch"))                
+            "--no-multiarch"),
+        dependencies = c(
+            "Depends",
+            "Imports",
+            "LinkingTo",
+            "Suggests",
+            "Enhances"))                
 }
 
 write(packages, "packages_to_install_0")
