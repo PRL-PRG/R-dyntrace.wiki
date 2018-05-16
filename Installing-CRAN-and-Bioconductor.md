@@ -284,8 +284,8 @@ Then:
 
 ```sh
 mkdir -p $BIOC_SOURCES/packages/{release,devel}
-#rsync -zrtlv --delete master.bioconductor.org::release $BIOC_SOURCES/packages/release
-#rsync -zrtlv --delete master.bioconductor.org::devel/bioc $BIOC_SOURCES/packages/devel
+rsync --list-only master.bioconductor.org::release/data/annotation/src/contrib/ | tr -s ' ' | cut -f 5 -d ' ' | cut -f 1 -d _ > packages.txt
+rsync --list-only master.bioconductor.org::release/data/experiment/src/contrib/ | tr -s ' ' | cut -f 5 -d ' ' | cut -f 1 -d _ >> packages.txt
 ```
 
 Then in R:
