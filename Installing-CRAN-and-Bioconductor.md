@@ -291,6 +291,7 @@ rsync --list-only master.bioconductor.org::release/data/experiment/src/contrib/ 
 Then in R:
 
 ```R
+packages <- readLines('/home/kondziu/.r/packages/sources/BIOC/packages.txt')
 source("https://bioconductor.org/biocLite.R")
 install.all.of.these.bioc <- function(packages) {
     already.installed <- installed.packages()
