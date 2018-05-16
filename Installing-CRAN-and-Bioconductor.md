@@ -284,8 +284,26 @@ Then:
 
 ```sh
 mkdir -p $BIOC_SOURCES/packages/{release,devel}
-rsync -zrtlv --delete master.bioconductor.org::release $BIOC_SOURCES/packages/release
-rsync -zrtlv --delete master.bioconductor.org::devel/bioc $BIOC_SOURCES/packages/devel
+#rsync -zrtlv --delete master.bioconductor.org::release $BIOC_SOURCES/packages/release
+#rsync -zrtlv --delete master.bioconductor.org::devel/bioc $BIOC_SOURCES/packages/devel
+```
+
+Then in R:
+
+```R
+source("https://bioconductor.org/biocLite.R")
+install.all.of.these.bioc <- function(packages) {
+    already.installed <- installed.packages()
+    packages <- setdiff(packages, already.installed[,"Package"])
+    biocLite(
+        packages,                            # which packages to install
+        INSTALL_opts=c(
+            "--byte-compile",                # byte-compile packages
+            "--example",                     # extract and keep examples
+            "--install-tests",               # copy and retain test directory for the package
+            "--with-keep.source",            # keep line numbers
+            "--no-multiarch"))
+}
 ```
 
 Sources
