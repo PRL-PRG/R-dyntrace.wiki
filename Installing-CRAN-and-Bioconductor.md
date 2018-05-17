@@ -280,19 +280,12 @@ export BIOC_SOURCES="/data/kondziu/R/BIOC"
 mkdir -p "$BIOC_SOURCES"
 ```
 
-Then:
-
-```sh
-mkdir -p $BIOC_SOURCES/packages/{release,devel}
-rsync --list-only master.bioconductor.org::release/data/annotation/src/contrib/ | tr -s ' ' | cut -f 5 -d ' ' | cut -f 1 -d _ > packages.txt
-rsync --list-only master.bioconductor.org::release/data/experiment/src/contrib/ | tr -s ' ' | cut -f 5 -d ' ' | cut -f 1 -d _ >> packages.txt
-```
-
 Then in R:
 
 ```R
-packages <- readLines('/home/kondziu/.r/packages/sources/BIOC/packages.txt')
 source("https://bioconductor.org/biocLite.R")
+library(BiocInstaller)
+all.bioc.packages <- available.packages(repos = biocinstallRepos()[1])
 install.all.of.these.bioc <- function(packages) {
     already.installed <- installed.packages()
     packages <- setdiff(packages, already.installed[,"Package"])
@@ -305,6 +298,9 @@ install.all.of.these.bioc <- function(packages) {
             "--with-keep.source",            # keep line numbers
             "--no-multiarch"))
 }
+already.installed <- installed.packages()
+packages <- setdiff(all.bioc.packages[,"Package"], already.installed[,"Package"])
+install.all.of.these.bioc(packages)
 ```
 
 Sources
