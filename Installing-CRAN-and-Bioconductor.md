@@ -303,8 +303,95 @@ packages <- setdiff(all.bioc.packages[,"Package"], already.installed[,"Package"]
 install.all.of.these.bioc(packages)
 ```
 
-Sources
+Unified
 =======
 
-1. Tomaš the All-knowing
-2. https://www.bioconductor.org/about/mirrors/mirror-how-to/
+```
+dir.create("/tmp/install_R_pkg")
+setwd("/tmp/install_R_pkg")
+
+contrib.url <- paste("file://", "/home/kondziu/R/sources/CRAN" ,"/contrib/", sep="")
+
+install_all_of_these <- function(packages) {
+    already.installed <- installed.packages()
+    
+    installed_packages <- setdiff(packages, already.installed[,"Package"])
+
+    install.packages(
+        pkgs=installed_packages,             # which packages to install
+        contriburl=contrib.url,              # where to install packages from
+        # lib=R_LIBS,                        # where to install packages to
+        Ncpus=8,                             # run in parallel using N cores
+        #keep_outputs=T,                     # keeps outputs in ".out" files in current directory
+        INSTALL_opts=c(
+            "--byte-compile",                # byte-compile packages
+            "--example",                     # extract and keep examples
+            "--install-tests",               # copy and retain test directory for the package
+            "--with-keep.source",            # keep line numbers
+            "--no-multiarch"),
+        dependencies = c("Depends")          # also install packages this package requires
+        #    "Imports",
+        #    "LinkingTo",
+        #    "Suggests",
+        #    "Enhances"))                
+    )
+}
+
+source("https://bioconductor.org/biocLite.R")
+library(BiocInstaller)
+
+install_all_of_these_bioc <- function(packages) {
+    already.installed <- installed.packages()
+    installed_packages <- setdiff(packages, already.installed[,"Package"])
+    biocLite(
+        installed_packages,                  # which packages to install
+        Ncpus=8,                             # run in parallel using N cores
+        INSTALL_opts=c(
+            "--byte-compile",                # byte-compile packages
+            "--example",                     # extract and keep examples
+            "--install-tests",               # copy and retain test directory for the package
+            "--with-keep.source",            # keep line numbers
+            "--no-multiarch"),
+        dependencies = c("Depends")          # also install packages this package requires
+    )
+}
+
+packages_status <- function() {
+    already_installed_packages <- installed.packages()[, "Package"]
+
+    all_cran_packages <- available.packages(contriburl=contrib.url)[, "Package"]
+    already_installed_cran_packages <- intersect(all_cran_packages, already_installed_packages)
+
+    all_bioc_packages <- available.packages(repos = biocinstallRepos()[1])[, "Package"]
+    already_installed_bioc_packages <- intersect(all_bioc_packages, already_installed_packages)
+
+    all_packages <- union(all_cran_packages, all_bioc_packages)
+
+    data.frame(
+        all_packages=length(all_packages), 
+        all_already_installed_packages=length(already_installed_packages),
+        cran_packages=length(all_cran_packages),
+        cran_already_installed_packages=length(already_installed_cran_packages),
+        bioc_packages=length(all_bioc_packages),
+        bioc_already_installed_packages=length(already_installed_bioc_packages)
+    )
+}
+
+get_packages_to_install_cran <- function () {
+    all.packages <- available.packages(contriburl=contrib.url)
+    already.installed <- installed.packages()
+    setdiff(all.packages[,"Package"], already.installed[,"Package"])
+}
+
+
+get_packages_to_install_bioc <- function () {
+    all.packages <- available.packages(repos = biocinstallRepos()[1])
+    already.installed <- installed.packages()
+    setdiff(all.packages[,"Package"], already.installed[,"Package"])
+}
+
+
+install_all_of_these(get_packages_to_install_cran())
+install_all_of_these_bioc(get_packages_to_install_cran())
+install_all_of_these_bioc(get_packages_to_install_bioc())
+```
