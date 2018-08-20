@@ -134,7 +134,7 @@ sudo apt-get install subversion calibre rsync anacron xvfb xkb-data build-essent
                      libhiredis-dev libnlopt-dev pandoc libv8-dev libzmq3-dev curl libapt-pkg-dev \
                      libsasl2-dev pandoc-citeproc librdf-dev ipython libsbml-dev saga libboost-regex-dev \
                      libboost-system-dev libsodium-dev libboost-iostreams-dev libpoppler-cpp-dev \
-                     libhunspell-dev libimage-exiftool-perl libmagick++-dev
+                     libhunspell-dev libimage-exiftool-perl libmagick++-dev libmagic-dev
 
 sudo apt-get install ttf-kochi-gothic
 
